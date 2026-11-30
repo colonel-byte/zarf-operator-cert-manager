@@ -3,18 +3,16 @@
 apiVersion: zarf.dev/v1beta1
 kind: ZarfComponentConfig
 metadata:
-  name: PKGNAME-chart
+  name: cert-manager-chart
 component:
   charts:
-    - name: PKGNAME
-      # TEMPLATE: the namespace the chart installs into
-      namespace: PKGNAME
-      releaseName: PKGNAME
+    - name: cert-manager
+      namespace: cert-manager
+      releaseName: cert-manager
       oci:
-        # TEMPLATE: the chart's OCI location; keep the tag renovate-annotated
-        url: oci://ghcr.io/OWNER/REPO/charts/PKGNAME
+        url: oci://quay.io/jetstack/charts/cert-manager
         ref:
-          # renovate: datasource=docker depName=ghcr.io/OWNER/REPO/charts/PKGNAME
-          tag: 0.0.0
+          # renovate: datasource=docker depName=quay.io/jetstack/charts/cert-manager
+          tag: 1.21.3
       valuesFiles:
         - path: ../values/base.yml

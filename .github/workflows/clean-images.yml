@@ -10,9 +10,8 @@ on:
 
 jobs:
   ghcr-cleanup-image:
-    # TEMPLATE: check colonel-byte/.github main for a newer commit SHA to pin
-    uses: colonel-byte/.github/.github/workflows/zarf-clean-images.yml@9f0d56742262b2284866512c681518c09cf92f52 # main
+    uses: colonel-byte/.github/.github/workflows/zarf-clean-images.yml@dd690f961a753025d2660aa2a8e6248ac3754e94 # main
     permissions:
       packages: write
     with:
-      package: 'zarf/PKGNAME'
+      package: 'zarf/cert-manager'

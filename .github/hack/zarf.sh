@@ -4,10 +4,10 @@ set -e
 set -u
 set -o pipefail
 
-# TEMPLATE: the flavors this package builds, and the package short name used in component names
+# the flavors this package builds, and the package short name used in component names
 declare -a FLAVOR=("upstream")
 
-export pkg="PKGNAME"
+export pkg="cert-manager"
 
 for flavor in "${FLAVOR[@]}"; do
   echo "::debug::flavor='${flavor}'"

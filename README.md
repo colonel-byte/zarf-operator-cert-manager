@@ -1,6 +1,6 @@
-# `PKGNAME`
+# `cert-manager`
 
-<!-- TEMPLATE: one paragraph - what this package deploys, which upstream it tracks, and who it is for. -->
+Zarf package for [cert-manager](https://cert-manager.io), the Kubernetes certificate controller. It tracks the upstream [jetstack cert-manager chart](https://quay.io/repository/jetstack/charts/cert-manager) (OCI), installs the CRDs via the chart, and is built for air-gapped clusters bootstrapped with Zarf.
 
 ## Build
 
@@ -8,29 +8,32 @@
 zarf package create --confirm . --flavor upstream
 ```
 
-Published automatically on every push to `main` as `oci://ghcr.io/colonel-byte/zarf/PKGNAME`, signed with the org cosign key. A `v*` tag publishes an additional stable tag.
+Published automatically on every push to `main` as `oci://ghcr.io/colonel-byte/zarf/cert-manager`, signed with the org cosign key. A `v*` tag publishes an additional stable tag.
 
 ## Deploy
 
 ```sh
-zarf package deploy oci://ghcr.io/colonel-byte/zarf/PKGNAME \
+zarf package deploy oci://ghcr.io/colonel-byte/zarf/cert-manager \
   --key https://raw.githubusercontent.com/colonel-byte/.github/refs/heads/main/cosign.pub \
   --confirm
 ```
 
-<!-- TEMPLATE: the variables an operator sets, with an example per deployment scenario. -->
+No deploy-time variables - the chart installs with its defaults plus `crds.enabled: true` into the `cert-manager` namespace. Issuers (`ClusterIssuer`/`Issuer`) are deliberately out of scope; create them after deploy for your CA or ACME setup.
 
 ## What it needs off the cluster
 
-<!-- TEMPLATE: external reachability, DNS, credentials - everything the package assumes exists outside the cluster. "Nothing" is a fine answer; say it. -->
+Nothing at deploy time - all images and the chart ship inside the package. ACME issuers you create afterwards (e.g. Let's Encrypt) need outbound HTTPS and, for HTTP-01/DNS-01 solvers, the reachability those challenges require.
 
 ## Check before you deploy
 
-<!-- TEMPLATE: the preconditions worth verifying, each as a runnable command where possible. -->
+- No pre-existing cert-manager install outside Zarf's control: `kubectl get crd certificates.cert-manager.io` should return `NotFound`.
+- The `cert-manager` namespace is free or already owned by this release: `kubectl get ns cert-manager`.
 
 ## Gotchas
 
-<!-- TEMPLATE: the surprises - ordering constraints, upgrade caveats, defaults that bite. -->
+- CRDs are installed by the chart (`crds.enabled: true`) and by default kept on uninstall; removing the package does not delete `Certificate`/`Issuer` resources or their CRDs.
+- Upgrades that skip more than one minor version are unsupported upstream - let renovate walk the versions rather than jumping.
+- The webhook must be ready before issuers or certificates apply cleanly; deploy this package before anything that creates cert-manager resources.
 
 ## Layout
 
