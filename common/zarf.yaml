@@ -16,3 +16,21 @@ component:
           tag: 1.21.3
       valuesFiles:
         - path: ../values/base.yml
+      # lift the deploy-time Zarf values (values/zarf-values.yml) onto each workload's Helm keys
+      values:
+        - sourcePath: .scheduling.tolerations
+          targetPath: .tolerations
+        - sourcePath: .scheduling.affinity
+          targetPath: .affinity
+        - sourcePath: .scheduling.tolerations
+          targetPath: .webhook.tolerations
+        - sourcePath: .scheduling.affinity
+          targetPath: .webhook.affinity
+        - sourcePath: .scheduling.tolerations
+          targetPath: .cainjector.tolerations
+        - sourcePath: .scheduling.affinity
+          targetPath: .cainjector.affinity
+        - sourcePath: .scheduling.tolerations
+          targetPath: .startupapicheck.tolerations
+        - sourcePath: .scheduling.affinity
+          targetPath: .startupapicheck.affinity

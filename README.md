@@ -18,7 +18,33 @@ zarf package deploy oci://ghcr.io/colonel-byte/zarf/cert-manager \
   --confirm
 ```
 
-No deploy-time variables - the chart installs with its defaults plus `crds.enabled: true` into the `cert-manager` namespace. Issuers (`ClusterIssuer`/`Issuer`) are deliberately out of scope; create them after deploy for your CA or ACME setup.
+The chart installs with its defaults plus `crds.enabled: true` into the `cert-manager` namespace. Issuers (`ClusterIssuer`/`Issuer`) are deliberately out of scope; create them after deploy for your CA or ACME setup.
+
+### Deploy-time overrides
+
+The package exposes a Zarf values surface, defaulted in [`values/zarf-values.yml`](values/zarf-values.yml). `scheduling.tolerations` and `scheduling.affinity` apply to all four cert-manager workloads (controller, webhook, cainjector, startupapicheck). Override by merging a file over the defaults:
+
+```yaml
+# overrides.yml
+scheduling:
+  tolerations:
+    - key: node-role.kubernetes.io/infra
+      operator: Exists
+      effect: NoSchedule
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: node-role.kubernetes.io/infra
+                operator: Exists
+```
+
+```sh
+zarf package deploy oci://ghcr.io/colonel-byte/zarf/cert-manager --values overrides.yml ...
+```
+
+Scalars can also be set inline with `--set-values <key.path>=<value>`.
 
 ## What it needs off the cluster
 

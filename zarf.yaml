@@ -11,6 +11,9 @@ metadata:
   annotations:
     org.opencontainers.image.source: https://github.com/colonel-byte/zarf-operator-cert-manager
     org.opencontainers.image.description: Zarf package for deploying cert-manager
+values:
+  files:
+    - values/zarf-values.yml
 x-artifacts:
   chart:
     # every chart OCI ref the package pulls; .github/hack/zarf.sh folds these into the images list

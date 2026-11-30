@@ -1,0 +1,7 @@
+---
+# Zarf values: the deploy-time override surface. Deployers merge over these with
+# `zarf package deploy --values <file>` or `--set-values <key.path>=<value>`.
+scheduling:
+  # applied to all four cert-manager workloads (controller, webhook, cainjector, startupapicheck)
+  tolerations: []
+  affinity: {}
