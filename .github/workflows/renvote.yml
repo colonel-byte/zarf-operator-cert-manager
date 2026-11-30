@@ -11,8 +11,7 @@ jobs:
     # self-hosted renovate (renovate.yaml) opens PRs as the app's bot, not renovate[bot],
     # so the branch prefix is the reliable half of this gate
     if: ${{ github.actor == 'renovate[bot]' || startsWith(github.head_ref, 'renovate/') }}
-    # TEMPLATE: check colonel-byte/.github main for a newer commit SHA to pin
-    uses: colonel-byte/.github/.github/workflows/zarf-renvote.yml@9f0d56742262b2284866512c681518c09cf92f52 # main
+    uses: colonel-byte/.github/.github/workflows/zarf-renvote.yml@dd690f961a753025d2660aa2a8e6248ac3754e94 # main
     permissions:
       contents: write
       id-token: write # needed for keyless signing
