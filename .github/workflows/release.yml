@@ -1,0 +1,29 @@
+---
+name: Release Zarf Package
+
+on:
+  schedule:
+    - cron: "15 2 * * *"
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    # TEMPLATE: check colonel-byte/.github main for a newer commit SHA to pin
+    uses: colonel-byte/.github/.github/workflows/zarf-release.yml@9f0d56742262b2284866512c681518c09cf92f52 # main
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    with:
+      # TEMPLATE: this package's flavors
+      flavors: '["upstream"]'
+    secrets: inherit
