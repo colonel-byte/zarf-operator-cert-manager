@@ -6,7 +6,7 @@ metadata:
   name: cert-manager
   # track the upstream chart so renovate bumps the package version with it
   # renovate: datasource=docker depName=quay.io/jetstack/charts/cert-manager
-  version: 1.21.3
+  version: v1.22.0
   # v1beta1 has no metadata.source; the OCI annotation below carries the repo link
   annotations:
     org.opencontainers.image.source: https://github.com/colonel-byte/zarf-operator-cert-manager
@@ -18,7 +18,7 @@ x-artifacts:
   chart:
     # every chart OCI ref the package pulls; .github/hack/zarf.sh folds these into the images list
     # renovate: datasource=docker depName=quay.io/jetstack/charts/cert-manager
-    - quay.io/jetstack/charts/cert-manager:1.21.3
+    - quay.io/jetstack/charts/cert-manager:v1.22.0
 components:
   - name: cert-manager-images
     optional: true
